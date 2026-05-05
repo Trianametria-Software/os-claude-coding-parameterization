@@ -1,0 +1,59 @@
+# {{PROJECT_NAME}}
+
+> Drop this file at the **root** of your project as `CLAUDE.md`. Claude Code reads it automatically at the start of every session. Replace every `{{PLACEHOLDER}}` with the real value, then delete this quote block.
+
+## Stack
+
+{{STACK}}
+
+Example: `Node.js 22, Express 5, Sequelize 6, Postgres 16` or `React 19, Vite 7, react-router 7, Material UI`.
+
+## Coding standards
+
+This project follows the rules in [`./.tts/`](./.tts/). Read every file there before changing code.
+
+- Active track(s): `{{TRACK}}`  <!-- core / client / core + client -->
+- Language: `{{LANGUAGE}}`       <!-- en / es -->
+
+### How to apply them
+
+1. **Before writing code**, scan the relevant `.tts/` documents.
+2. **Validate every change against `[RIGID]` rules.** Breaking one requires a written exception in `docs/decisions/NNN-<slug>.md`.
+3. `[CONTEXTUAL]` rules: follow the default unless the file or the task says otherwise.
+4. `[GUIDELINE]` rules: follow them unless there's a clear reason. Be ready to defend deviations in code review.
+5. If a rule contradicts what the user is asking, **ask the user before deviating**. Don't silently break a rule.
+
+### Where things live in this project
+
+> Edit this section to reflect *your* project. Examples:
+
+- Backend services → `src/services/`
+- HTTP routes → `src/routes/`
+- Database models → `src/data/models/`
+- React features → `src/features/<name>/`
+- Shared infra (no domain logic) → `src/core/`
+- Architecture decisions → `docs/decisions/`
+
+## Project-specific notes
+
+> Anything Claude needs to know that the standards don't cover. Examples:
+
+- Domain vocabulary: a `transfer` always means an embryo transfer, never a money transfer.
+- The `_meta_*` tables are internal — never expose them through public APIs.
+- Frontend strings are Spanish; code is English.
+- We deploy on push to `main` — keep `main` green.
+
+## Commands the agent can run freely
+
+> Optional. Pre-allowed commands the agent can run without asking. Mirrors `.claude/settings.json`.
+
+- `npm install`, `npm run dev`, `npm test`
+- `git status`, `git diff`, `git log`
+- Any read-only DB query
+
+## Things never to do
+
+- Never commit `.env` or any file matching `*secret*`, `*credentials*`.
+- Never run `git push --force` on `main`.
+- Never bypass `[RIGID]` rules without asking first.
+- Never add a dependency without justifying it (which problem it solves, why no existing tool fits).
